@@ -55,14 +55,11 @@ bun run dev        # open http://localhost:5173
 
 ## How it works
 
-```
-mode-select.tsx ──▶ game.tsx ──▶ board.tsx
- (mode, level,       (board state, turns,    (the 3x3 grid,
-  play as X or O)     score, computer turn)   winning cells)
-                         │
-                         ▼
-                  lib/tic-tac-toe.ts
-          (winner, draw, computer move by level)
+```mermaid
+flowchart LR
+    MS["mode-select.tsx<br/>mode, level, play as X or O"] --> G["game.tsx<br/>board state, turns, score,<br/>computer turn"]
+    G --> B["board.tsx<br/>the 3x3 grid, winning cells"]
+    G --> L["lib/tic-tac-toe.ts<br/>winner, draw,<br/>computer move by level"]
 ```
 
 - The board is an array of nine cells, each `"X"`, `"O"` or empty. Cells are numbered 0 to 8, left
@@ -76,6 +73,21 @@ mode-select.tsx ──▶ game.tsx ──▶ board.tsx
   possible, assuming both sides play their best. A win scores positive, a loss negative, a draw zero;
   faster wins score higher. It picks the cell with the best score.
 - Tests are in `src/lib/tic-tac-toe.test.ts`.
+
+### How the computer picks a move
+
+```mermaid
+flowchart LR
+    L{"Level?"} -->|Easy| E["Any empty cell,<br/>at random"]
+    L -->|Medium| W{"Can it win<br/>this move?"}
+    W -->|yes| WIN["Take the win"]
+    W -->|no| B{"Are you about<br/>to win?"}
+    B -->|yes| BLOCK["Block you"]
+    B -->|no| C{"Centre free?"}
+    C -->|yes| CEN["Take the centre"]
+    C -->|no| RND["Random empty cell"]
+    L -->|Unbeatable| M["Minimax: play every<br/>possible game out,<br/>pick the best move"]
+```
 
 ## License
 
