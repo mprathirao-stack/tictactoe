@@ -87,7 +87,7 @@ function getRandomMove(board: Board): number {
   return empty[Math.floor(Math.random() * empty.length)];
 }
 
-/** Picks the move a human O opponent needs to win or block, or a fallback. */
+/** Wins if it can, otherwise blocks the opponent, otherwise takes the centre or a random cell. */
 function getMediumMove(board: Board, computer: Player): number {
   const human = opponent(computer);
 
